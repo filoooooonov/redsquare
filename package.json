@@ -1,0 +1,12 @@
+{
+  "name": "redsquare",
+  "version": "1.0.0",
+  "description": "Red border overlay for focus — warns when distraction apps come to foreground",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "devDependencies": {
+    "electron": "latest"
+  }
+}
