@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'">
+  <title>RedSquare</title>
+  <link rel="stylesheet" href="control.css">
+</head>
+<body>
+  <div class="header">
+    <span class="logo">◼</span>
+    <span class="title">RedSquare</span>
+  </div>
+
+  <div class="section toggle-section">
+    <span class="label">Focus mode</span>
+    <label class="toggle">
+      <input type="checkbox" id="toggle-input">
+      <span class="slider"></span>
+    </label>
+  </div>
+
+  <div class="section apps-section">
+    <div class="section-title">Distraction apps</div>
+    <ul id="apps-list" class="apps-list"></ul>
+    <div class="add-row">
+      <div class="search-wrap">
+        <input type="text" id="new-app" class="add-input" placeholder="Loading apps…" disabled>
+        <ul id="suggestions" class="suggestions"></ul>
+      </div>
+      <button id="add-btn" class="add-btn">Add</button>
+    </div>
+  </div>
+
+  <script src="control.js"></script>
+</body>
+</html>

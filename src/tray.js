@@ -1,64 +1,52 @@
 const { Tray, Menu, nativeImage, shell, app } = require('electron');
 const { getConfigPath } = require('./config');
+const state = require('./state');
 
 function createRedIcon() {
   const size = 16;
-  // Raw BGRA pixel data for a solid red 16x16 square
   const buffer = Buffer.alloc(size * size * 4);
   for (let i = 0; i < size * size; i++) {
-    buffer[i * 4 + 0] = 0;    // B
-    buffer[i * 4 + 1] = 0;    // G
-    buffer[i * 4 + 2] = 200;  // R
-    buffer[i * 4 + 3] = 255;  // A
+    buffer[i * 4 + 0] = 0;
+    buffer[i * 4 + 1] = 0;
+    buffer[i * 4 + 2] = 200;
+    buffer[i * 4 + 3] = 255;
   }
   return nativeImage.createFromBitmap(buffer, { width: size, height: size });
 }
 
-function setupTray(overlayWin) {
-  const icon = createRedIcon();
-  const tray = new Tray(icon);
-  tray.setToolTip('RedSquare — Focus mode active');
-
-  let paused = false;
+function setupTray(overlayWin, onShowControl, onPausedChange) {
+  const tray = new Tray(createRedIcon());
 
   function updateMenu() {
+    const paused = state.getPaused();
     const menu = Menu.buildFromTemplate([
       {
         label: paused ? '▶  Resume' : '⏸  Pause',
         click() {
-          paused = !paused;
-          if (paused) {
-            overlayWin.hide();
-            tray.setToolTip('RedSquare — Paused');
-          } else {
-            tray.setToolTip('RedSquare — Focus mode active');
-          }
+          onPausedChange(!state.getPaused());
           updateMenu();
         }
       },
       {
+        label: 'Open panel',
+        click() { onShowControl(); }
+      },
+      {
         label: 'Edit config...',
-        click() {
-          shell.openPath(getConfigPath());
-        }
+        click() { shell.openPath(getConfigPath()); }
       },
       { type: 'separator' },
-      {
-        label: 'Quit',
-        click() {
-          app.quit();
-        }
-      }
+      { label: 'Quit', click() { app.quit(); } }
     ]);
     tray.setContextMenu(menu);
+    tray.setToolTip(paused ? 'RedSquare — Paused' : 'RedSquare — Focus mode active');
   }
+
+  tray.on('click', () => onShowControl());
 
   updateMenu();
 
-  return {
-    tray,
-    isPaused: () => paused
-  };
+  return { tray, refreshMenu: updateMenu };
 }
 
 module.exports = { setupTray };

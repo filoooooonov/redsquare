@@ -1,8 +1,4 @@
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
+* { margin: 0; padding: 0; box-sizing: border-box; }
 
 body {
   background: transparent;
@@ -16,10 +12,14 @@ body {
   inset: 0;
   border: 16px solid #ff0000;
   pointer-events: none;
-  animation: pulse 1.5s ease-in-out infinite;
+  opacity: 0;
 }
 
-@keyframes pulse {
-  0%, 100% { opacity: 1; }
-  50%       { opacity: 0.5; }
+#border.active {
+  animation: fadein 1s ease forwards;
+}
+
+@keyframes fadein {
+  from { opacity: 0; }
+  to   { opacity: 1; }
 }
